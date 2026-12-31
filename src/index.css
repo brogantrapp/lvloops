@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #ffffff;
+  background: #111315;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #111315;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid #e63946;
+  outline-offset: 3px;
+}
+
+.leaflet-container {
+  background: #111315;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+.leaflet-control-zoom a {
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 30px !important;
+  background: rgba(27, 30, 33, 0.96) !important;
+  color: #f4f4f5 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #292d31 !important;
+}
+
+.leaflet-control-attribution {
+  margin: 0 0 8px 8px !important;
+  padding: 3px 6px !important;
+  border-radius: 4px;
+  background: rgba(17, 19, 21, 0.82) !important;
+  color: #8b9097 !important;
+  font-size: 9px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #b7bcc2 !important;
+}
+
+.leaflet-bottom.leaflet-left {
+  bottom: 0;
+}
+
+.route-endpoint-icon {
+  background: transparent;
+  border: 0;
+}
+
+.endpoint-pair {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: #1b1e21;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.endpoint {
+  display: flex;
+  width: 17px;
+  height: 17px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.endpoint--start {
+  background: #e63946;
+}
+
+.endpoint--finish {
+  background: #f4f4f5;
+  color: #111315;
+}
+
+.route-tooltip {
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 5px !important;
+  background: #1b1e21 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3) !important;
+  font-size: 11px !important;
+}
+
+.route-tooltip::before {
+  border-top-color: #1b1e21 !important;
+}
+
+.leaflet-tooltip-top.route-tooltip::before {
+  border-top-color: #1b1e21 !important;
+}
+
+::selection {
+  background: rgba(230, 57, 70, 0.45);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
