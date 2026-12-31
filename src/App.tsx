@@ -62,11 +62,11 @@ export default function App() {
           <div className="px-5 pb-5 pt-6 sm:px-6">
             <div className="flex items-center justify-between">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500">Route discovery</p>
-              <span className="text-[10px] font-medium tracking-[0.12em] text-zinc-600">06 loops</span>
+              <span className="text-[10px] font-medium tracking-[0.12em] text-zinc-600">07 loops</span>
             </div>
             <h1 className="mt-3 text-[22px] font-semibold tracking-[-0.025em] text-white">Find your next drive.</h1>
             <p className="mt-2 max-w-[270px] text-[13px] leading-5 text-zinc-400">
-              Six curated drives across the Lehigh Valley.
+              Seven curated drives across the Lehigh Valley.
             </p>
           </div>
 

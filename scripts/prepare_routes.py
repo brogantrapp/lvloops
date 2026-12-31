@@ -65,6 +65,23 @@ ROUTES = [
         "roadCharacteristics": "Public roads · surface not verified",
         "encoded": "uotwF`ftjM?oIb{@EnC_OvuAgiBzGbFjvEyLzv@|Vfg@`EhDjvB~WznApOzX`|@xv@t[pe@v~@de@xf@lq@tOnItmAmO~Hca@aAui@rQ_e@d_@pHloAaGrZnH~l@_E_m@~Dmm@yHaL{aBe}@erCiaBcdBssAgt@cK}`@wiAhyAmn@h_@el@bOaw@@yv@kXcbE`HiYaLOwInGfDacBx{BoC~Nc{@D?nI",
     },
+    {
+        "id": "nazareth-highway-ramps",
+        "name": "PA 33 / PA 248 / US 22 Loop",
+        "area": "Lower Nazareth Township · Northampton County",
+        "start": "Nazareth Road / PA 248, Lower Nazareth Township",
+        "description": "A highway-only loop using PA 248, PA 33 and US 22 and their connecting ramps.",
+        "roadCharacteristics": "Highways and connecting ramps · public roads · surface not verified",
+        "geometrySource": "OSRM and OpenStreetMap road-network geometry, stored locally",
+        # The middle ramp section is OSM ways 145210585 and 1187794121,
+        # both tagged highway=motorway_link in the public road network.
+        "encodedParts": [
+            r"}jowFnnojMA@QXsBvCaArA}E|GIJINNPXZb@d@rBtBPNTJRFRDX@TCVCRKPKxA{@^UZMZM^KZEZEZCZCb@@V@^DnCRxAHpCBvDE|EKrBChe@}@~AC",
+            r"kzlwFlapjMnIRhBHX@\\Dn@Jh@LjEtAz@VVHTBLBRBb@?V?b@AzDa@x@W`M{D`@Gj@IZGb@CzHe@",
+            r"evjwFt}ojM~Qa@~`@y@rAC|BJzBLR@PBPDNDNFLHJHJHHLHLHNHNDNDPBNBN@P@N?P?N?NANCLCPCNEPGLGLGLILIJKJKFMHKDMDMBM@M@M?MAKCMCKEKEKIKGIIIIIMIMGMEMGMEOEOEQCOCOCSAOAOAOIsD?u@",
+            r"u|hwF~yojM@}B\\mI@S@QBQBODQBOFMDMDKFIDKFIHIHGFGHEJEJEHCJCHAJ?J?L?J@H@NDNFNFLFNJNJNNPNJNLNJPJTJTJTFRDRHXBVDR@RBR?N?P?NANANCNCNENELELGJGJIJIHIJIFIFKDOFOBMBM@M@oFNgBDa@@gOXgQ^}@Bic@|@iHLkBByXn@uIPkt@zA}DCsCMuBS}AYsAYgA]wAg@u@[qC_Bq@c@m@e@q@k@g@a@e@g@Ya@Uk@Ig@Am@Fm@Rk@X]ZS^I`@@\\JVPxCnC",
+        ],
+    },
 ]
 
 
@@ -114,7 +131,13 @@ def distance_m(coordinates: list[list[float]]) -> float:
 def main() -> None:
     features = []
     for route in ROUTES:
-        coordinates = decode_polyline(route["encoded"])
+        encoded_parts = route.get("encodedParts") or [route["encoded"]]
+        parts = [decode_polyline(encoded) for encoded in encoded_parts]
+        coordinates = parts[0]
+        for part in parts[1:]:
+            if part[0] == coordinates[-1]:
+                part = part[1:]
+            coordinates.extend(part)
         if len(coordinates) < 2:
             raise ValueError(f"Route {route['id']} has insufficient geometry")
         # OSRM roundtrips normally close exactly. Keep a tiny closure correction
@@ -127,14 +150,20 @@ def main() -> None:
         distance = distance_m(coordinates)
         # A transparent, consistent estimate: 30 mph average, no traffic or stops.
         duration = round(distance / 13.4112)
-        properties = {key: value for key, value in route.items() if key != "encoded"}
+        properties = {
+            key: value
+            for key, value in route.items()
+            if key not in {"encoded", "encodedParts"}
+        }
         properties.update(
             {
                 "end": route["start"],
                 "distanceMeters": round(distance),
                 "durationSeconds": duration,
                 "durationBasis": "Estimated at 30 mph average; traffic and stops not included",
-                "geometrySource": "OSRM road-network geometry, simplified and stored locally",
+                "geometrySource": route.get(
+                    "geometrySource", "OSRM road-network geometry, simplified and stored locally"
+                ),
             }
         )
         features.append(
