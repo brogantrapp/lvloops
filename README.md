@@ -15,7 +15,7 @@ Create a production build with:
 npm run build
 ```
 
-The app uses React, Vite, TypeScript, Tailwind CSS, Leaflet, and OpenStreetMap data through CARTO dark map tiles. It has no accounts, saved routes, or runtime routing API.
+The app uses React, Vite, TypeScript, Tailwind CSS, Leaflet, and OpenStreetMap standard tiles with a CSS night treatment. It has no accounts, saved routes, API keys, or runtime routing API.
 
 ## Route data
 
@@ -29,4 +29,4 @@ python3 scripts/prepare_routes.py
 
 Distances are calculated with the haversine formula from the saved coordinates. Driving durations are explicitly estimates using a 30 mph average and exclude traffic and stops. Road surface conditions are not verified; these are potential recreational drives, not turn-by-turn navigation or street-racing circuits. Drivers should follow posted speeds and check local conditions.
 
-Map attribution: © OpenStreetMap contributors, © CARTO.
+Map attribution: © OpenStreetMap contributors.

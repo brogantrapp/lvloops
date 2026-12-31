@@ -45,6 +45,11 @@ a:focus-visible {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Keyless OpenStreetMap night treatment. Route and marker panes stay unfiltered. */
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.78) contrast(0.92) saturate(0.35);
+}
+
 .leaflet-control-zoom {
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 6px !important;

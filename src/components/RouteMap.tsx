@@ -40,10 +40,9 @@ export default function RouteMap({ route }: RouteMapProps) {
     });
 
     L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(leafletMap);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
-      maxZoom: 20,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(leafletMap);
     L.control.zoom({ position: 'bottomright' }).addTo(leafletMap);
     leafletMap.fitBounds(REGION_BOUNDS, { padding: [24, 24], animate: false });
